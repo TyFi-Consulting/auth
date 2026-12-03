@@ -14,9 +14,11 @@ public sealed class IdentityDatabase : IAsyncLifetime
     {
         await _container.StartAsync();
         Source = NpgsqlDataSource.Create(_container.GetConnectionString());
-        using var migration = typeof(NpgsqlUserAccountStore).Assembly.GetManifestResourceStream("TyFi.Auth.Identity.Postgres.Sql.001_identity.sql");
-        using var reader = new StreamReader(migration!);
-        await using var command = Source.CreateCommand(await reader.ReadToEndAsync());
+        using var readme = typeof(IdentityDatabase).Assembly.GetManifestResourceStream("PostgresPackageReadme");
+        using var reader = new StreamReader(readme!);
+        var schema = System.Text.RegularExpressions.Regex.Matches(await reader.ReadToEndAsync(),
+            @"(?ms)^```sql\r?\n(?<sql>.*?)^```\r?$").Single().Groups["sql"].Value;
+        await using var command = Source.CreateCommand(schema);
         await command.ExecuteNonQueryAsync();
     }
 

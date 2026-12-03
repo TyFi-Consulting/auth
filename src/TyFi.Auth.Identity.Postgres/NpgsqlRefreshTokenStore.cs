@@ -44,7 +44,13 @@ public sealed class NpgsqlRefreshTokenStore(NpgsqlDataSource dataSource) : IRefr
         await command.ExecuteNonQueryAsync(cancellationToken);
     }
 
-    /// <inheritdoc/>
+    /// <summary>Retires an active token and stores its successor in one PostgreSQL statement.</summary>
+    /// <remarks>The insert reads from the update's RETURNING result. Only the request that marks
+    /// the original as rotated can insert a successor; if the insert fails, the update rolls back too.</remarks>
+    /// <param name="oldTokenHash">Hash of the token being exchanged.</param>
+    /// <param name="newToken">Successor belonging to the same account and token family.</param>
+    /// <param name="cancellationToken">Cancels the database operation.</param>
+    /// <returns>True if the exchange succeeded; false if no active, unexpired token matched.</returns>
     public async Task<bool> TryRotateAsync(string oldTokenHash, RefreshTokenRecord newToken, CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(oldTokenHash);
@@ -61,6 +67,10 @@ public sealed class NpgsqlRefreshTokenStore(NpgsqlDataSource dataSource) : IRefr
         return await command.ExecuteNonQueryAsync(cancellationToken) == 1;
     }
 
+    /// <summary>Binds the token fields shared by initial issuance and rotation. The account ID
+    /// is bound as a PostgreSQL UUID; unset rotation and revocation timestamps become SQL NULL.</summary>
+    /// <param name="command">The insert or rotation command to parameterize, without executing it.</param>
+    /// <param name="token">The token record to persist, containing its hash rather than its plaintext value.</param>
     private static void Bind(NpgsqlCommand command, RefreshTokenRecord token)
     {
         command.Parameters.AddWithValue("hash", token.TokenHash);

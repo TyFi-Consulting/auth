@@ -5,7 +5,7 @@
   <ItemGroup>
     <ProjectReference Include="../TyFi.Auth.Identity.Abstractions/TyFi.Auth.Identity.Abstractions.csproj" />
     <PackageReference Include="Npgsql" Version="8.0.9" />
-    <EmbeddedResource Include="Sql/001_identity.sql" />
-    <None Update="Sql/001_identity.sql" Pack="true" PackagePath="sql/001_identity.sql" />
+    <None Remove="$(MSBuildProjectDirectory)/../../README.md" />
+    <None Update="README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 </Project>

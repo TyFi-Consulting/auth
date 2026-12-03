@@ -16,7 +16,7 @@ Every package links to its own README below for a detailed usage example. Start 
 | [`TyFi.Auth.Functions.Worker`](src/TyFi.Auth.Functions.Worker/README.md) | Isolated-worker middleware for the built-in HTTP model. |
 | [`TyFi.Auth.Functions.AspNetCore`](src/TyFi.Auth.Functions.AspNetCore/README.md) | Isolated-worker middleware for the ASP.NET Core integration HTTP model. |
 | [`TyFi.Auth.Identity.Abstractions`](src/TyFi.Auth.Identity.Abstractions/README.md) | Data contracts and extension points (`IUserAccountStore`, `IEmailSender`, `IRefreshTokenStore`, ...) for the self-hosted identity engine. |
-| [`TyFi.Auth.Identity.Postgres`](src/TyFi.Auth.Identity.Postgres/README.md) | PostgreSQL account and refresh-token stores and their SQL migration. Each application owns its database and user data. |
+| [`TyFi.Auth.Identity.Postgres`](src/TyFi.Auth.Identity.Postgres/README.md) | Optional NuGet package providing PostgreSQL account and refresh-token stores. Install it only for apps that use PostgreSQL. `TyFi.Auth.Identity` itself does not depend on this package or Npgsql. |
 | [`TyFi.Auth.Identity`](src/TyFi.Auth.Identity/README.md) | Self-hosted, passwordless (email one-time-code) authentication: registration, login, refresh-token rotation with reuse detection, lockout, and role/permission-to-claims expansion. No third-party identity provider required. |
 | [`TyFi.Auth.EntraExternalId`](src/TyFi.Auth.EntraExternalId/README.md) | The `OnOtpSend` custom authentication extension endpoint + Maileroo sender for projects still using Microsoft Entra External ID, hosted by each project's own Function app. Entra-specific by design; independent of every other package here. |
 
