@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>PostgreSQL account and refresh-token stores for TyFi.Auth.Identity.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TyFi.Auth.Identity.Abstractions/TyFi.Auth.Identity.Abstractions.csproj" />
+    <PackageReference Include="Npgsql" Version="8.0.9" />
+    <EmbeddedResource Include="Sql/001_identity.sql" />
+    <None Update="Sql/001_identity.sql" Pack="true" PackagePath="sql/001_identity.sql" />
+  </ItemGroup>
+</Project>
